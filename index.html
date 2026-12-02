@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail Generator · Dot Trick</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8fafc;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+            color: #0b1b2b;
+        }
+
+        .card {
+            max-width: 960px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.02);
+            padding: 2rem 2rem 1.5rem;
+        }
+
+        .logo-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .logo-icon {
+            background: #2563eb;
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 600;
+            box-shadow: 0 6px 12px -6px rgba(37, 99, 235, 0.4);
+        }
+
+        .logo-text {
+            font-weight: 600;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+            color: #0b1b2b;
+        }
+
+        .logo-text span {
+            color: #64748b;
+            font-weight: 400;
+            font-size: 0.9rem;
+            margin-left: 0.25rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .subhead {
+            color: #475569;
+            font-size: 1rem;
+            margin-bottom: 1.75rem;
+            line-height: 1.5;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            min-width: 240px;
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            font-size: 1rem;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 18px;
+            background: #ffffff;
+            transition: all 0.2s;
+            font-family: inherit;
+            color: #0b1b2b;
+            outline: none;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .input-wrapper input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .input-wrapper input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        .btn {
+            background: #2563eb;
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0 2rem;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            font-family: inherit;
+            box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.3);
+            min-height: 56px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1e293b;
+            border: 1.5px solid #e2e8f0;
+            box-shadow: none;
+            font-weight: 500;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1.5rem 0 1rem;
+            font-size: 0.9rem;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 0.75rem 1.25rem;
+            border-radius: 60px;
+        }
+
+        .badge {
+            background: white;
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #0b1b2b;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .badge strong {
+            color: #2563eb;
+            font-weight: 700;
+            margin-left: 0.2rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-icon {
+            padding: 0.45rem 1rem;
+            font-size: 0.85rem;
+            border-radius: 40px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            font-weight: 500;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .btn-icon:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .email-list-container {
+            background: #ffffff;
+            border: 1px solid #eef2f6;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+            max-height: 420px;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 #f1f5f9;
+        }
+
+        .email-list-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .email-list-container::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 20px;
+        }
+
+        .email-list-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 20px;
+        }
+
+        .email-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1.25rem;
+            border-bottom: 1px solid #f0f4f8;
+            transition: background 0.1s;
+            font-size: 0.95rem;
+            font-family: 'SF Mono', 'Menlo', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace;
+            letter-spacing: 0.01em;
+        }
+
+        .email-item:last-child {
+            border-bottom: none;
+        }
+
+        .email-item:hover {
+            background: #f8faff;
+        }
+
+        .email-address {
+            color: #0f172a;
+            word-break: break-all;
+            padding-right: 1rem;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            flex-shrink: 0;
+            border: 1px solid transparent;
+        }
+
+        .copy-btn:hover {
+            background: #eef2ff;
+            color: #2563eb;
+            border-color: #c7d2fe;
+        }
+
+        .copy-btn.copied {
+            background: #dcfce7;
+            color: #15803d;
+            border-color: #bbf7d0;
+        }
+
+        .empty-state {
+            padding: 3rem 2rem;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .empty-state svg {
+            opacity: 0.5;
+        }
+
+        .footnote {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 1rem;
+            text-align: center;
+            border-top: 1px solid #f0f4f8;
+            padding-top: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .footnote a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footnote a:hover {
+            text-decoration: underline;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #0b1b2b;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+            pointer-events: none;
+            z-index: 1000;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .btn {
+                padding: 0 1.25rem;
+                min-height: 52px;
+                width: 100%;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .stats-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .email-item {
+                font-size: 0.8rem;
+                padding: 0.7rem 1rem;
+            }
+
+            .copy-btn {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- Logo -->
+        <div class="logo-bar">
+            <div class="logo-icon">@</div>
+            <div class="logo-text">Gmail Generator <span>· dot trick</span></div>
+        </div>
+
+        <h1>Buat alias Gmail alternatif</h1>
+        <p class="subhead">Semua email yang dikirim ke alamat berikut akan tetap masuk ke inbox Anda. Cukup masukkan Gmail utama, lalu generate.</p>
+
+        <!-- Input & Generate -->
+        <div class="input-group">
+            <div class="input-wrapper">
+                <input type="email" id="emailInput" placeholder="contoh: egyrizkypubgm@gmail.com" value="egyrizkypubgm@gmail.com" autocomplete="off" spellcheck="false">
+            </div>
+            <button class="btn" id="generateBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.4 2.6L21 8"/><path d="M21 3v5h-5"/></svg>
+                Generate
+            </button>
+            <button class="btn btn-secondary" id="clearBtn" title="Bersihkan">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+        </div>
+
+        <!-- Stats & Actions -->
+        <div class="stats-bar" id="statsBar">
+            <div>Jumlah alias: <span class="badge" id="aliasCount">0</span></div>
+            <div class="action-buttons">
+                <button class="btn-icon" id="copyAllBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Salin semua
+                </button>
+                <button class="btn-icon" id="downloadBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Unduh .txt
+                </button>
+            </div>
+        </div>
+
+        <!-- Daftar Email -->
+        <div class="email-list-container" id="emailListContainer">
+            <div class="empty-state" id="emptyState">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg>
+                <span>Masukkan email lalu tekan <strong>Generate</strong></span>
+            </div>
+            <div id="emailList"></div>
+        </div>
+
+        <!-- Footnote -->
+        <div class="footnote">
+            <span>⚡ By @jxsxlynxs</span>
+            <span>Dot trick berlaku untuk @gmail.com & @googlemail.com</span>
+        </div>
+    </div>
+
+    <!-- Toast notifikasi -->
+    <div class="toast" id="toast">Email disalin</div>
+
+    <script>
+        (function() {
+            // ---- DOM Elements ----
+            const emailInput = document.getElementById('emailInput');
+            const generateBtn = document.getElementById('generateBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const emailListDiv = document.getElementById('emailList');
+            const emptyState = document.getElementById('emptyState');
+            const aliasCountSpan = document.getElementById('aliasCount');
+            const copyAllBtn = document.getElementById('copyAllBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const toastEl = document.getElementById('toast');
+
+            let currentEmails = []; // array string email yang dihasilkan
+            let toastTimer = null;
+
+            // ---- Utility: show toast ----
+            function showToast(message) {
+                if (toastTimer) clearTimeout(toastTimer);
+                toastEl.textContent = message;
+                toastEl.classList.add('show');
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('show');
+                }, 2000);
+            }
+
+            // ---- Fungsi inti: generate dot variations ----
+            function generateDotVariations(email) {
+                // Validasi & ekstrak local part dan domain
+                email = email.trim();
+                const atIndex = email.lastIndexOf('@');
+                if (atIndex === -1) {
+                    // Mungkin user hanya memasukkan username tanpa domain, kita tambahkan @gmail.com
+                    if (email.length > 0 && !email.includes('@')) {
+                        email = email + '@gmail.com';
+                    } else {
+                        return [];
+                    }
+                }
+
+                const atIdx = email.lastIndexOf('@');
+                if (atIdx === -1) return [];
+
+                let localPart = email.slice(0, atIdx);
+                const domain = email.slice(atIdx + 1).toLowerCase();
+
+                // Hanya support gmail.com / googlemail.com (dan custom domain? tetap kita izinkan, tapi tool fokus gmail)
+                // Kita tetap proses semua domain, tapi filter hanya untuk gmail/ googlemail.
+                const isValidDomain = domain === 'gmail.com' || domain === 'googlemail.com' || domain.includes('.');
+                if (!isValidDomain) return [];
+
+                // Jika localPart kosong, tidak valid
+                if (localPart.length === 0) return [];
+
+                // Cek apakah ada karakter '+' (plus trick) — kita pertahankan plus dan bagian setelahnya
+                let plusSuffix = '';
+                const plusIndex = localPart.indexOf('+');
+                if (plusIndex !== -1) {
+                    plusSuffix = localPart.slice(plusIndex); // termasuk '+'
+                    localPart = localPart.slice(0, plusIndex);
+                }
+
+                // Hapus semua titik yang sudah ada di localPart (kita akan generate ulang dari karakter non-titik)
+                // Tapi kita harus pertahankan karakter asli tanpa titik.
+                const cleanLocal = localPart.replace(/\./g, '');
+
+                if (cleanLocal.length === 0) return [];
+
+                // Jika panjang karakter > 20, kita batasi biar tidak terlalu banyak (2^(n-1) eksponensial)
+                // Untuk keamanan, batasi maksimal 16 karakter unik (2^15 = 32768 kombinasi, masih wajar)
+                // Tapi kita batasi tampilan maksimal 4096 seperti contoh? mailmeteor menghasilkan 4096 untuk 13 karakter (2^12=4096).
+                // Kita batasi maksimal 5000 email untuk performa.
+                const MAX_ALIASES = 5000;
+                const n = cleanLocal.length;
+                if (n > 1) {
+                    const totalCombinations = Math.pow(2, n - 1);
+                    if (totalCombinations > MAX_ALIASES) {
+                        // Kita potong: hanya ambil kombinasi dengan sedikit titik? tidak, kita batasi jumlah karakter.
+                        // Solusi: hanya gunakan 12 karakter pertama untuk generate, sisanya tetap? lebih baik kita batasi.
+                        // Kita beri peringatan di UI? kita akan potong localPart menjadi 12 karakter unik.
+                        // Tapi ini mengubah email, kurang baik. Kita tampilkan pesan error.
+                        // Untuk kesederhanaan, kita batasi panjang maksimal 14 karakter (2^13=8192, masih ok).
+                        // Kita panggil fungsi dengan peringatan.
+                        if (n > 14) {
+                            // Kita potong hanya untuk generate, tapi kita tetap tampilkan pesan error via toast.
+                            // Sebenarnya kita bisa generate sebagian, tapi kita kembalikan array kosong dengan peringatan.
+                            // Kita gunakan pendekatan: batasi hanya jika n > 14, kita minta perpendek.
+                            // Kita tampilkan error via toast.
+                            showToast('⚠️ Local part terlalu panjang (maks 14 karakter unik). Coba lebih pendek.');
+                            return [];
+                        }
+                    }
+                }
+
+                // Generate semua kombinasi titik di antara karakter (n-1 posisi)
+                const positions = n - 1;
+                const combinations = [];
+                // Bitmask dari 0 sampai 2^positions - 1
+                const total = 1 << positions; // 2^positions
+
+                // Batasi jika total > MAX_ALIASES
+                if (total > MAX_ALIASES) {
+                    // fallback: kita hanya generate sebagian? lebih baik kita batasi karakter.
+                    showToast(`⚠️ Menghasilkan ${total} alias melebihi batas. Gunakan local part lebih pendek.`);
+                    // Kita tetap generate sebagian? Kita batasi dengan hanya mengambil 5000 pertama (mask 0..4999)
+                    const limit = Math.min(total, MAX_ALIASES);
+                    for (let mask = 0; mask < limit; mask++) {
+                        let result = '';
+                        for (let i = 0; i < n; i++) {
+                            result += cleanLocal[i];
+                            if (i < positions) {
+                                if (mask & (1 << i)) {
+                                    result += '.';
+                                }
+                            }
+                        }
+                        combinations.push(result + plusSuffix + '@' + domain);
+                    }
+                    return combinations;
+                }
+
+                for (let mask = 0; mask < total; mask++) {
+                    let result = '';
+                    for (let i = 0; i < n; i++) {
+                        result += cleanLocal[i];
+                        if (i < positions) {
+                            if (mask & (1 << i)) {
+                                result += '.';
+                            }
+                        }
+                    }
+                    combinations.push(result + plusSuffix + '@' + domain);
+                }
+
+                return combinations;
+            }
+
+            // ---- Render daftar email ----
+            function renderEmails(emails) {
+                currentEmails = emails;
+                aliasCountSpan.textContent = emails.length;
+
+                if (!emails.length) {
+                    emptyState.style.display = 'flex';
+                    emailListDiv.innerHTML = '';
+                    return;
+                }
+
+                emptyState.style.display = 'none';
+                const fragment = document.createDocumentFragment();
+
+                emails.forEach((email, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'email-item';
+
+                    const span = document.createElement('span');
+                    span.className = 'email-address';
+                    span.textContent = email;
+
+                    const copyBtn = document.createElement('button');
+                    copyBtn.className = 'copy-btn';
+                    copyBtn.innerHTML = `
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        Salin
+                    `;
+                    copyBtn.dataset.email = email;
+                    copyBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        copyToClipboard(email, copyBtn);
+                    });
+
+                    item.appendChild(span);
+                    item.appendChild(copyBtn);
+                    fragment.appendChild(item);
+                });
+
+                emailListDiv.innerHTML = '';
+                emailListDiv.appendChild(fragment);
+            }
+
+            // ---- Salin ke clipboard ----
+            async function copyToClipboard(text, buttonEl = null) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast(`✅ Disalin: ${text.length > 40 ? text.slice(0, 40) + '...' : text}`);
+                    if (buttonEl) {
+                        const originalHTML = buttonEl.innerHTML;
+                        buttonEl.classList.add('copied');
+                        buttonEl.innerHTML = `
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Tersalin
+                        `;
+                        setTimeout(() => {
+                            buttonEl.classList.remove('copied');
+                            buttonEl.innerHTML = originalHTML;
+                        }, 1500);
+                    }
+                    return true;
+                } catch (err) {
+                    // fallback
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    showToast('✅ Disalin (fallback)');
+                    return true;
+                }
+            }
+
+            // ---- Generate handler ----
+            function handleGenerate() {
+                const rawEmail = emailInput.value.trim();
+                if (!rawEmail) {
+                    showToast('📧 Masukkan alamat email terlebih dahulu');
+                    return;
+                }
+
+                // Normalisasi: jika tidak ada @, tambahkan @gmail.com
+                let processedEmail = rawEmail;
+                if (!processedEmail.includes('@')) {
+                    processedEmail = processedEmail + '@gmail.com';
+                }
+
+                // Validasi domain gmail? Kita izinkan domain apapun untuk demo, tapi filter hanya gmail/ googlemail
+                const domain = processedEmail.split('@')[1]?.toLowerCase() || '';
+                if (!domain.includes('gmail.com') && !domain.includes('googlemail.com') && !domain.includes('.')) {
+                    showToast('⚠️ Gunakan domain @gmail.com atau @googlemail.com');
+                    // tetap kita coba generate? kita lanjut aja, tapi beri peringatan.
+                }
+
+                const emails = generateDotVariations(processedEmail);
+
+                if (emails.length === 0) {
+                    // Cek jika karena panjang atau format
+                    if (processedEmail.includes('@')) {
+                        const local = processedEmail.split('@')[0] || '';
+                        const cleanLocal = local.replace(/\./g, '').replace(/\+.*/, '');
+                        if (cleanLocal.length > 14) {
+                            showToast('⚠️ Local part terlalu panjang (maks 14 karakter unik)');
+                        } else if (cleanLocal.length === 0) {
+                            showToast('⚠️ Alamat email tidak valid');
+                        } else {
+                            showToast('⚠️ Tidak dapat menghasilkan alias. Periksa format email.');
+                        }
+                    } else {
+                        showToast('⚠️ Format email tidak valid');
+                    }
+                    return;
+                }
+
+                // Tampilkan
+                renderEmails(emails);
+                showToast(`✨ ${emails.length} alias dihasilkan`);
+            }
+
+            // ---- Clear handler ----
+            function handleClear() {
+                emailInput.value = '';
+                renderEmails([]);
+                showToast('🧹 Daftar dibersihkan');
+            }
+
+            // ---- Copy all ----
+            async function handleCopyAll() {
+                if (currentEmails.length === 0) {
+                    showToast('Tidak ada email untuk disalin');
+                    return;
+                }
+                const text = currentEmails.join('\n');
+                await copyToClipboard(text);
+            }
+
+            // ---- Download .txt ----
+            function handleDownload() {
+                if (currentEmails.length === 0) {
+                    showToast('Tidak ada email untuk diunduh');
+                    return;
+                }
+                const text = currentEmails.join('\n');
+                const blob = new Blob([text], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'gmail-aliases.txt';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('📥 File diunduh');
+            }
+
+            // ---- Event listeners ----
+            generateBtn.addEventListener('click', handleGenerate);
+
+            emailInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleGenerate();
+                }
+            });
+
+            clearBtn.addEventListener('click', handleClear);
+            copyAllBtn.addEventListener('click', handleCopyAll);
+            downloadBtn.addEventListener('click', handleDownload);
+
+            // ---- Inisialisasi: auto-generate dari contoh? kita isi value default dan generate? 
+            // Kita panggil generate saat halaman load jika input ada nilai default
+            window.addEventListener('DOMContentLoaded', () => {
+                // Cek jika ada nilai default, langsung generate (seperti mailmeteor yang auto generate)
+                if (emailInput.value.trim()) {
+                    handleGenerate();
+                } else {
+                    renderEmails([]);
+                }
+            });
+        })();
+    </script>
+</body>
+  </html>
